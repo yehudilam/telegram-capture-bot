@@ -3,7 +3,7 @@ FROM node:26-alpine
 # wqy-zenhei has the Chinese characters for the upper-air graph.
 RUN apk add --no-cache ffmpeg font-wqy-zenhei
 
-ENV NODE_ENV=production CACHE_DIR=/cache
+ENV NODE_ENV=production CACHE_DIR=/cache XDG_CACHE_HOME=/tmp
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
