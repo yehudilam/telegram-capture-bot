@@ -5,8 +5,11 @@ RUN apk add --no-cache ffmpeg font-wqy-zenhei
 
 ENV NODE_ENV=production CACHE_DIR=/cache XDG_CACHE_HOME=/tmp
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+# Runs the yarn in this repository, because the Node image has none.
+COPY package.json yarn.lock .yarnrc.yml ./
+COPY .yarn/releases .yarn/releases
+RUN node .yarn/releases/yarn-*.cjs workspaces focus --production \
+  && node .yarn/releases/yarn-*.cjs cache clean --all
 COPY migrations ./migrations
 COPY scripts ./scripts
 COPY src ./src

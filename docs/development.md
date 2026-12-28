@@ -2,26 +2,28 @@
 
 ## Run it on your computer
 
-You need Node 22.12 or later, ffmpeg, and a MySQL or MariaDB. Use a separate bot token for tests.
+You need Node 22.12 or later, yarn, ffmpeg, and a MySQL or MariaDB. Use a separate bot token for tests.
+
+The yarn release that the project uses is in `.yarn/releases`, and any installed `yarn` command switches to it by itself. If you have none, run `npm install --global yarn`. Packages go to `node_modules`, not Plug'n'Play.
 
 ```sh
-npm install
+yarn install
 cp .env.example .env
-npm start
+yarn start
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm start` | Applies migrations and runs the bot |
-| `npm test` | Runs the tests. Those that need a database are skipped without one |
-| `npm run migrate` | Only applies migrations |
-| `npm run sync` | Pulls all lists again |
+| `yarn start` | Applies migrations and runs the bot |
+| `yarn test` | Runs the tests. Those that need a database are skipped without one |
+| `yarn migrate` | Only applies migrations |
+| `yarn sync` | Pulls all lists again |
 
 To run the database tests, point them at a server you can throw away. They delete and create a schema named `bot_test`.
 
 ```sh
 docker run -d -e MYSQL_ROOT_PASSWORD=test -p 127.0.0.1:3307:3306 mysql:8.4
-TEST_DB_PORT=3307 TEST_DB_PASSWORD=test npm test
+TEST_DB_PORT=3307 TEST_DB_PASSWORD=test yarn test
 ```
 
 ## Code

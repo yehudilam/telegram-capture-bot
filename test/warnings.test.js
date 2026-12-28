@@ -1,4 +1,4 @@
-// Needs a MySQL or MariaDB server: TEST_DB_PORT=3307 TEST_DB_PASSWORD=... npm test
+// Needs a MySQL or MariaDB server: TEST_DB_PORT=3307 TEST_DB_PASSWORD=... yarn test
 import assert from 'node:assert/strict';
 import test, { after, before, beforeEach } from 'node:test';
 import { GrammyError } from 'grammy';

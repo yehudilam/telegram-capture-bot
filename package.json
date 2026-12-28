@@ -4,6 +4,7 @@
   "description": "Telegram bot for Hong Kong weather warnings, weather info, KMB interchange discounts and traffic cameras",
   "private": true,
   "type": "module",
+  "packageManager": "yarn@4.19.0",
   "main": "src/index.js",
   "engines": {
     "node": ">=22.12"

@@ -1,6 +1,6 @@
 # Configuration
 
-All settings are environment variables. Docker Compose reads them from `.env`, and so do the `npm` commands. After a change, run `docker compose up --detach`.
+All settings are environment variables. Docker Compose reads them from `.env`, and so do the `yarn` commands. After a change, run `docker compose up --detach`.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
