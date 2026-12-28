@@ -1,37 +1,25 @@
 {
-  "name": "capture-info-bot",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "name": "telegram-capture-bot",
+  "version": "2.0.0",
+  "description": "Telegram bot for Hong Kong weather warnings, weather info, KMB interchange discounts and traffic cameras",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.12"
   },
-  "keywords": [],
-  "author": "",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "sync": "node --env-file-if-exists=.env scripts/sync.js",
+    "test": "node --test 'test/**/*.test.js'"
+  },
   "license": "ISC",
   "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "^1.0.15",
-    "@ffprobe-installer/ffprobe": "^1.0.9",
-    "body-parser": "^1.18.3",
-    "commander": "^2.17.1",
-    "csv-parse": "^4.16.0",
-    "dotenv": "^6.0.0",
-    "express": "^4.16.3",
-    "firebase-admin": "^9.11.1",
-    "fluent-ffmpeg": "^2.1.2",
-    "form-data": "^2.3.2",
-    "fs-extra": "^7.0.0",
-    "lodash": "^4.17.10",
-    "moment": "^2.22.2",
-    "moment-timezone": "^0.5.21",
-    "mysql": "^2.16.0",
-    "node-fetch": "^2.2.0",
-    "node-telegram-bot-api": "^0.30.0",
-    "selenium-webdriver": "^4.0.0-alpha.5",
-    "sharp": "^0.30.3",
-    "uniqid": "^5.0.3",
-    "url-parse": "^1.4.3",
-    "videoshow": "^0.1.11",
-    "xmldom": "^0.1.27"
+    "@grammyjs/auto-retry": "^2.0.2",
+    "csv-parse": "^7.0.3",
+    "grammy": "^1.48.1",
+    "mysql2": "^3.27.0",
+    "sharp": "^0.35.6"
   }
 }

@@ -1,0 +1,56 @@
+var stationConfigAWS = [];
+
+/** Add station config --- START **/
+// Hong Kong Observatory
+stationConfigAWS["hko"] = {
+	code: "hko",
+	name_EN: "HK Observatory",
+	name_TC: "香港天文台",
+	name_SC: "香港天文台",
+	temp: { code: "hkoc", latitude: "22.301944", longitude: "114.174297", mustDisplay: true },
+	rh: { code: "hkoc", latitude: "22.301944", longitude: "114.174297", mustDisplay: false },
+	wind: { code: "", latitude: "", longitude: "", mustDisplay: false },
+	grass: { code: "", latitude: "", longitude: "", mustDisplay: false },
+	visibility: { code: "", latitude: "", longitude: "", mustDisplay: false },
+	mslp: { code: "hkoc", latitude: "22.301944", longitude: "114.174297", mustDisplay: false },
+	globalSolar: { code: "", latitude: "", longitude: "", mustDisplay: false },
+	directSolar: { code: "", latitude: "", longitude: "", mustDisplay: false },
+	diffuseSolar: { code: "", latitude: "", longitude: "", mustDisplay: false },
+	hkhi: { code: "hq4", latitude: "22.301944", longitude: "114.174167", mustDisplay: false },
+	weatherPhoto: {
+		webcam: [
+			{ 
+				code: "hk2",
+				latitude: "22.301944",
+				longitude: "114.174297",
+				name_EN: "Tsim Sha Tsui",
+				name_TC: "尖沙咀",
+				name_SC: "尖沙咀",
+				angle: "w",
+				direction_EN: "west",
+				direction_TC: "西",
+				direction_SC: "西",
+				remark_EN: "",
+				remark_TC: "",
+				remark_SC: ""
+			},
+			{
+				code: "hko",
+				latitude: "22.301944",
+				longitude: "114.174297",
+				name_EN: "Tsim Sha Tsui",
+				name_TC: "尖沙咀",
+				name_SC: "尖沙咀",
+				angle: "e",
+				direction_EN: "east",
+				direction_TC: "東",
+				direction_SC: "东",
+				remark_EN: "",
+				remark_TC: "",
+				remark_SC: ""
+			}
+		],
+		mustDisplay: false
+	}
+};
+

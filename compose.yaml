@@ -1,0 +1,26 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    # Shares the server's network, to reach the MySQL on 127.0.0.1 and to listen
+    # only on 127.0.0.1, where the web server proxies the webhook.
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - cache:/cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  cache:

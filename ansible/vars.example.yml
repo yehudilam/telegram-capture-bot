@@ -1,0 +1,17 @@
+# Copy to vars.yml, fill in, then encrypt it: ansible-vault encrypt vars.yml
+telegram_token: ""
+webhook_url: https://roadhk.com/node   # "" for long polling
+webhook_secret: ""                     # openssl rand -hex 32
+bot_port: 8081
+
+db_name: telegram_bot
+db_user: telegram_bot
+db_password: ""                        # openssl rand -hex 24
+
+# Create the schema and user with the server's own MySQL root login.
+# Set to false if root needs a password, and run the SQL in the readme yourself.
+create_database: true
+# Old schema to copy active subscribers from, such as hkowarning. "" to skip.
+import_subscribers_from: ""
+
+app_dir: /opt/telegram-capture-bot

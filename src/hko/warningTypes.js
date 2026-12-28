@@ -1,0 +1,25 @@
+// Codes from the HKO Open Data API. Stickers come from the old bot's `warnings` table.
+// A sticker file id only works for the bot token that it was made with.
+export const WARNING_TYPES = {
+  TC1: { name: '一號戒備信號', sticker: 'CAADBQADyAEAAoxVtgKAYsGRtmTtawI' },
+  TC3: { name: '三號強風信號', sticker: 'CAADBQADygEAAoxVtgL2aUHBUjNHwwI' },
+  TC8NE: { name: '八號東北烈風或暴風信號', sticker: 'CAADBQAD0AEAAoxVtgJ157bYb6x-DwI', radar: true },
+  TC8NW: { name: '八號西北烈風或暴風信號', sticker: 'CAADBQADzAEAAoxVtgKkMZeUqJaD1gI', radar: true },
+  TC8SE: { name: '八號東南烈風或暴風信號', sticker: 'CAADBQAD0gEAAoxVtgIaicgPUKr7vQI', radar: true },
+  TC8SW: { name: '八號西南烈風或暴風信號', sticker: 'CAADBQADzgEAAoxVtgKgeI6jE9YJxQI', radar: true },
+  TC9: { name: '九號烈風或暴風風力增強信號', sticker: 'CAADBQAD1AEAAoxVtgJjTbjey9_rqwI', radar: true },
+  TC10: { name: '十號颶風信號', sticker: 'CAADBQAD1gEAAoxVtgJvP9lk6Unr9gI', radar: true },
+  WRAINA: { name: '黃色暴雨警告信號', sticker: 'CAADBQADwgEAAoxVtgL7KHewRwUZWwI', radar: true },
+  WRAINR: { name: '紅色暴雨警告信號', sticker: 'CAADBQADxAEAAoxVtgIIen1lz-qvLgI', radar: true },
+  WRAINB: { name: '黑色暴雨警告信號', sticker: 'CAADBQADxgEAAoxVtgLPF4yNlNSvFgI', radar: true },
+  WTS: { name: '雷暴警告', sticker: 'CAADBQAD2AEAAoxVtgKAH8tlc-nNdQI', radar: true },
+  WFNTSA: { name: '新界北部水浸特別報告', sticker: 'CAADBQAD4AEAAoxVtgK7RnIp_Rc5rgI', radar: true },
+  WL: { name: '山泥傾瀉警告', sticker: 'CAADBQAD5AEAAoxVtgJP5gNz474USQI' },
+  WMSGNL: { name: '強烈季候風信號', sticker: 'CAADBQAD4gEAAoxVtgKtq87_R2MhGAI' },
+  WFROST: { name: '霜凍警告' },
+  WFIREY: { name: '黃色火災危險警告' },
+  WFIRER: { name: '紅色火災危險警告' },
+  WCOLD: { name: '寒冷天氣警告', sticker: 'CAADBQAD2gEAAoxVtgLbVE3A_ZHFVQI' },
+  WHOT: { name: '酷熱天氣警告', sticker: 'CAADBQAD3AEAAoxVtgJuYNzg1pioOQI' },
+  WTMW: { name: '海嘯警告', sticker: 'CAADBQAD3gEAAoxVtgLDWG_rHxxk8AI' },
+};

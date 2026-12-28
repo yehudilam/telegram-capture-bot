@@ -1,3 +1,5 @@
 /node_modules/
 /.idea/
 .env
+/ansible/inventory.ini
+/ansible/vars.yml
