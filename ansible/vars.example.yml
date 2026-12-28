@@ -1,17 +1,22 @@
+# Each setting is explained in docs/deployment.md.
 # Copy to vars.yml, fill in, then encrypt it: ansible-vault encrypt vars.yml
 telegram_token: ""
-webhook_url: https://roadhk.com/node   # "" for long polling
-webhook_secret: ""                     # openssl rand -hex 32
+# "" for long polling, or a public https address proxied to bot_port
+webhook_url: ""
+webhook_secret: ""                     # only for a webhook: openssl rand -hex 32
 bot_port: 8081
 
 db_name: telegram_bot
 db_user: telegram_bot
 db_password: ""                        # openssl rand -hex 24
 
-# Create the schema and user with the server's own MySQL root login.
-# Set to false if root needs a password, and run the SQL in the readme yourself.
+# true runs a MySQL in Docker next to the bot. false uses the MySQL or MariaDB on the server.
+bundled_mysql: true
+# Only for bundled_mysql: false. Creates the schema and user with the server's MySQL root login.
+# Set to false if root needs a password, and run the SQL in docs/deployment.md yourself.
 create_database: true
-# Old schema to copy active subscribers from, such as hkowarning. "" to skip.
+# Only for moving from telegram-capture-info, see docs/migrate-from-telegram-capture-info.md.
+# The old bot's schema on the same MySQL, to copy active subscribers from. "" to skip.
 import_subscribers_from: ""
 
 app_dir: /opt/telegram-capture-bot

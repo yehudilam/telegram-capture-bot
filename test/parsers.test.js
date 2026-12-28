@@ -15,8 +15,8 @@ import { cameraMenu, listMenu, mainMenu } from '../src/telegram/menus.js';
 const fixture = (name) => readFile(new URL(`fixtures/${name}`, import.meta.url));
 
 test('commands: text, button data and mentions', () => {
-  const parse = (text) => parseCommand(text, 'captureinfo2_bot');
-  assert.deepEqual(parse('/radara_64_10@captureinfo2_bot'), { name: 'radara', args: ['64', '10'] });
+  const parse = (text) => parseCommand(text, 'example_bot');
+  assert.deepEqual(parse('/radara_64_10@example_bot'), { name: 'radara', args: ['64', '10'] });
   assert.deepEqual(parse('/bbi 1A  2'), { name: 'bbi', args: ['1A', '2'] });
   assert.deepEqual(parse('/tdcam_camera_H429F'), { name: 'tdcam', args: ['camera', 'H429F'] });
   assert.deepEqual(parse('/START'), { name: 'start', args: [] });

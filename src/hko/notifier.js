@@ -1,19 +1,28 @@
 import { GrammyError } from 'grammy';
 import { log } from '../lib/log.js';
 import { radarButtons } from '../telegram/menus.js';
+import stickers from './stickers.json' with { type: 'json' };
 import { WARNING_TYPES } from './warningTypes.js';
 
 const BATCH = 200;
 const CONCURRENCY = 10;
 
+// Ids that Telegram refused. A sticker id works only for the bot that it was made with.
+const refused = new Set();
+
 export async function sendSticker(api, chatId, code) {
-  const sticker = WARNING_TYPES[code]?.sticker;
-  if (!sticker) return;
+  const sticker = stickers[code];
+  if (!sticker || refused.has(sticker)) return;
   try {
     await api.sendSticker(chatId, sticker);
   } catch (error) {
     // The text has already arrived, so a bad sticker id must not cause a resend.
-    log.error(`Sticker for ${code} failed`, error);
+    if (error instanceof GrammyError && error.error_code === 400) {
+      refused.add(sticker);
+      log.error(`Telegram refused the sticker for ${code}, see "Stickers" in docs/configuration.md: ${error.description}`);
+    } else {
+      log.error(`Sticker for ${code} failed`, error);
+    }
   }
 }
 

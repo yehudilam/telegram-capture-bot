@@ -1,0 +1,28 @@
+# A MySQL for the bot, for servers that have none. COMPOSE_FILE in .env turns it on.
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_SCHEMA:-telegram_bot}
+      MYSQL_USER: ${DB_USERNAME:-telegram_bot}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - 127.0.0.1:${DB_PORT:-3306}:3306
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      # Over TCP, because the server that runs during the first set-up has no TCP.
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=\"$$MYSQL_USER\" --password=\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  bot:
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql:

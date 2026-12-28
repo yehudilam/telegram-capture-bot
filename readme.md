@@ -1,6 +1,6 @@
 # Telegram capture bot
 
-Hong Kong weather warnings, weather info, KMB interchange discounts and traffic cameras on Telegram.
+A Telegram bot for Hong Kong: weather warnings pushed as they change, weather information, KMB interchange discounts and traffic cameras. Fork it and host your own.
 
 | Command | What it does |
 | --- | --- |
@@ -12,70 +12,45 @@ Hong Kong weather warnings, weather info, KMB interchange discounts and traffic 
 | `/satimage`, `/lightning`, `/upperair` | Satellite image, lightning counts, upper-air graph |
 | `/tdcam` | Transport Department traffic cameras |
 | `/bbi 1A`, `/bbi 1A 2` | KMB interchange discounts |
+| `/start`, `/help` | Menu and command list |
 
-## How it works
+## Host your own
 
-- **Warnings:** every minute the bot reads HKO's warning summary and compares it with the `weather_warnings` table. Each new, changed or ended warning is saved together with one queued message for each subscriber, and the queue is sent right after. If HKO is down or its answer looks wrong, nothing changes. A warning that disappears without a cancel notice ends after two polls in a row without it.
-- **Lists:** weather stations, photo locations, traffic cameras and KMB interchanges are pulled from their sources every day. A failed pull is retried every hour, and a list that suddenly halves is refused. To pull them all now, run `npm run sync`, or `docker compose exec bot node scripts/sync.js`.
-- **Database:** files in `migrations/` are applied in order at start. They never drop a table.
+You need a Linux machine with [Docker](https://docs.docker.com/engine/install/), including Docker Compose. You don't need a domain, an open port or a database.
 
-## Deploy to a VPS
+1. Create a bot: send `/newbot` to [@BotFather](https://t.me/BotFather) and copy the token.
+2. Get the code and its settings file:
 
-This needs a Debian or Ubuntu server with MySQL or MariaDB on it, and Ansible on your own computer.
+   ```sh
+   git clone https://github.com/<you>/telegram-capture-bot.git
+   cd telegram-capture-bot
+   cp .env.example .env
+   ```
 
-```sh
-cd ansible
-cp inventory.example.ini inventory.ini
-cp vars.example.yml vars.yml          # fill in
-ansible-vault encrypt vars.yml
-ansible-playbook -i inventory.ini playbook.yml --ask-vault-pass
-```
+3. In `.env`, set `TELEGRAM_TOKEN` to the token and `DB_PASSWORD` to a new password, such as the output of `openssl rand -hex 24`.
+4. Start it:
 
-The playbook installs Docker if it's missing, creates the database and its user, writes `.env`, then builds and starts the bot. Run it again to deploy a newer commit.
+   ```sh
+   docker compose up --detach --build --wait
+   ```
 
-Without Ansible, create the database yourself, copy `.env.example` to `.env`, fill it in, and run `docker compose up --detach --build`.
+5. Send `/start` to your bot. The station, camera and KMB lists fill up within a minute or so.
 
-```sql
-CREATE DATABASE telegram_bot CHARACTER SET utf8mb4;
-CREATE USER 'telegram_bot'@'localhost' IDENTIFIED BY '...';
-GRANT ALL ON telegram_bot.* TO 'telegram_bot'@'localhost';
-```
+If something is wrong, look at `docker compose logs bot`. Never commit `.env`, because it holds your token.
 
-### Webhook
+## Documentation
 
-Telegram calls `WEBHOOK_URL` + `/webhook`. The web server must pass that on to `127.0.0.1:8081`. If it already proxies `/node/` for the old bot, nothing needs to change. For nginx:
+- [Configuration](docs/configuration.md): every setting, stickers, and the command list for BotFather
+- [Deployment](docs/deployment.md): Ansible, your own MySQL, webhooks, updates, backups and problems
+- [Development](docs/development.md): how the bot works, its tables and data sources, tests, and adding a command
+- [Moving from telegram-capture-info](docs/migrate-from-telegram-capture-info.md): only for people who ran the older bot
 
-```nginx
-location /node/ {
-    proxy_pass http://127.0.0.1:8081/;
-}
-```
+## Data and license
 
-### Replace the old bot
+The code is under the [ISC license](LICENSE). The data isn't part of it and belongs to its sources. This bot isn't run or endorsed by any of them.
 
-The new bot uses the same token, so the two can't run together.
+- **Hong Kong Observatory:** free non-commercial use is allowed under [its conditions](https://www.hko.gov.hk/en/appweb/applink.htm), which include credit to the source. [Commercial use](https://www.hko.gov.hk/en/appweb/commercial.htm) needs its written permission.
+- **Transport Department:** published on DATA.GOV.HK under [its terms](https://data.gov.hk/en/terms-and-conditions).
+- **KMB:** read from files that KMB's website uses. They aren't a documented public API and may change without notice.
 
-1. Set `import_subscribers_from` in `vars.yml` to the old schema, such as `hkowarning`.
-2. Stop the old bot **and its cron jobs**. If `hko-cron2.js` keeps running, subscribers get every warning twice.
-3. Run the playbook. The warnings already in force at the first start are saved without a push.
-4. Send `/check` to the bot.
-
-To go back, stop the new bot with `docker compose down` and start the old one, which sets its own webhook. Its database isn't changed.
-
-## Develop
-
-Needs Node 22.12 or later, and ffmpeg.
-
-```sh
-npm install
-cp .env.example .env   # leave WEBHOOK_URL empty for long polling, and use a test bot's token
-npm start
-npm test
-```
-
-The database tests are skipped unless you point them at a server. They delete and create a schema named `bot_test`.
-
-```sh
-docker run -d -e MYSQL_ROOT_PASSWORD=test -p 127.0.0.1:3307:3306 mysql:8.4
-TEST_DB_PORT=3307 TEST_DB_PASSWORD=test npm test
-```
+Read the terms yourself before you run a public bot. `/help` credits the sources, so please keep that text.

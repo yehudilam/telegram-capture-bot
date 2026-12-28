@@ -1,5 +1,5 @@
 # Deploys the committed version (HEAD) of this repository to the VPS.
-# It doesn't change the web server, the old bot or the old database.
+# It doesn't change the web server.
 - name: Deploy telegram-capture-bot
   hosts: bot
   become: true
@@ -14,8 +14,9 @@
           - db_name is match('^\w+$')
           - db_user is match('^\w+$')
           - import_subscribers_from is match('^\w*$')
+          - import_subscribers_from | length == 0 or not bundled_mysql
           - webhook_url | length == 0 or webhook_secret is match('^[A-Za-z0-9_-]{16,256}$')
-        fail_msg: Check vars.yml. Passwords and secrets may only have letters, digits, _ and -.
+        fail_msg: Check vars.yml. Passwords and secrets may only have letters, digits, _ and -. Importing subscribers needs bundled_mysql to be false.
         quiet: true
       no_log: true
 
@@ -47,7 +48,7 @@
             update_cache: true
 
     - name: Create the database and its user
-      when: create_database
+      when: create_database and not bundled_mysql
       ansible.builtin.command:
         cmd: mysql
         stdin: |

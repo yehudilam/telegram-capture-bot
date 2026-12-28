@@ -33,7 +33,9 @@ const HELP = `Things you can do:
 /upperair: Temperature and dew point by height
 /tdcam: Traffic cameras
 /bbi <route> <route>: KMB interchange discounts, such as /bbi 1A 2
-/help: This list`;
+/help: This list
+
+Weather information and images come from the Hong Kong Observatory (hko.gov.hk), traffic cameras from the Transport Department (data.gov.hk) and interchange discounts from KMB (kmb.hk). This bot is not run by any of them.`;
 
 /** "/radara_64_10@some_bot", "/bbi 1A 2" or button data "radara_64_10". Null if it isn't for this bot. */
 export function parseCommand(text, username) {
