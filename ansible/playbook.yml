@@ -1,0 +1,120 @@
+# Deploys the committed version (HEAD) of this repository to the VPS.
+# It doesn't change the web server.
+- name: Deploy telegram-capture-bot
+  hosts: bot
+  become: true
+  vars_files:
+    - vars.yml
+  tasks:
+    - name: Check the settings
+      ansible.builtin.assert:
+        that:
+          - telegram_token | length > 0
+          - db_password is match('^[A-Za-z0-9_-]{12,}$')
+          - db_name is match('^\w+$')
+          - db_user is match('^\w+$')
+          - import_subscribers_from is match('^\w*$')
+          - import_subscribers_from | length == 0 or not bundled_mysql
+          - webhook_url | length == 0 or webhook_secret is match('^[A-Za-z0-9_-]{16,256}$')
+        fail_msg: Check vars.yml. Passwords and secrets may only have letters, digits, _ and -. Importing subscribers needs bundled_mysql to be false.
+        quiet: true
+      no_log: true
+
+    - name: Look for Docker Compose
+      ansible.builtin.command: docker compose version
+      register: compose
+      changed_when: false
+      failed_when: false
+
+    - name: Install Docker from its apt repository
+      when: compose.rc != 0
+      block:
+        - name: Install the tools for the apt repository
+          ansible.builtin.apt:
+            name: [ca-certificates, python3-debian]
+            update_cache: true
+
+        - name: Add the Docker apt repository
+          ansible.builtin.deb822_repository:
+            name: docker
+            uris: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}"
+            suites: "{{ ansible_facts['distribution_release'] }}"
+            components: stable
+            signed_by: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg"
+
+        - name: Install Docker
+          ansible.builtin.apt:
+            name: [docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin]
+            update_cache: true
+
+    - name: Create the database and its user
+      when: create_database and not bundled_mysql
+      ansible.builtin.command:
+        cmd: mysql
+        stdin: |
+          CREATE DATABASE IF NOT EXISTS `{{ db_name }}` CHARACTER SET utf8mb4;
+          CREATE USER IF NOT EXISTS '{{ db_user }}'@'localhost' IDENTIFIED BY '{{ db_password }}';
+          CREATE USER IF NOT EXISTS '{{ db_user }}'@'127.0.0.1' IDENTIFIED BY '{{ db_password }}';
+          ALTER USER '{{ db_user }}'@'localhost' IDENTIFIED BY '{{ db_password }}';
+          ALTER USER '{{ db_user }}'@'127.0.0.1' IDENTIFIED BY '{{ db_password }}';
+          GRANT ALL ON `{{ db_name }}`.* TO '{{ db_user }}'@'localhost';
+          GRANT ALL ON `{{ db_name }}`.* TO '{{ db_user }}'@'127.0.0.1';
+      changed_when: false
+      no_log: true
+
+    - name: Pack this repository # noqa: command-instead-of-module
+      delegate_to: localhost
+      become: false
+      ansible.builtin.command:
+        cmd: git archive --format=tar.gz --output=/tmp/telegram-capture-bot.tar.gz HEAD
+        chdir: "{{ playbook_dir }}/.."
+      changed_when: false
+
+    - name: Create the application folder
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Upload the application
+      ansible.builtin.unarchive:
+        src: /tmp/telegram-capture-bot.tar.gz
+        dest: "{{ app_dir }}"
+
+    - name: Write the settings
+      ansible.builtin.template:
+        src: env.j2
+        dest: "{{ app_dir }}/.env"
+        mode: "0600"
+      no_log: true
+
+    - name: Build the image
+      ansible.builtin.command:
+        cmd: docker compose build --pull
+        chdir: "{{ app_dir }}"
+      changed_when: true
+
+    - name: Create the tables
+      ansible.builtin.command:
+        cmd: docker compose run --rm bot node scripts/migrate.js
+        chdir: "{{ app_dir }}"
+      register: migration
+      changed_when: "'Applied' in migration.stdout"
+
+    # The bot's own user can't see the old schema, so this runs as the MySQL root user.
+    # Nobody who has unsubscribed from the new bot is subscribed again.
+    - name: Copy active subscribers from the old database
+      when: import_subscribers_from | length > 0
+      ansible.builtin.command:
+        cmd: mysql
+        stdin: |
+          INSERT IGNORE INTO `{{ db_name }}`.subscribers (chat_id, username)
+          SELECT chat_id, username FROM `{{ import_subscribers_from }}`.chats
+          WHERE status = 'active' AND chat_id IS NOT NULL;
+      changed_when: true
+
+    - name: Start the bot and wait until it is healthy
+      ansible.builtin.command:
+        cmd: docker compose up --detach --wait --wait-timeout 120
+        chdir: "{{ app_dir }}"
+      changed_when: true

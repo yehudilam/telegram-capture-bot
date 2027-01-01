@@ -1,0 +1,90 @@
+{
+ "1": {
+  "Result": "OK",
+  "Message": "",
+  "bus_arr": [
+   {
+    "dest": "尖沙咀碼頭"
+   }
+  ],
+  "Records": [
+   {
+    "sec_routeno": "1A",
+    "sec_dest": "尖沙咀碼頭",
+    "xchange": "尖沙咀轉車站 - 中間道 (YT562)",
+    "validity": "@",
+    "detail": "--",
+    "discount_max": "減 $4.2",
+    "success_cnt": "1",
+    "spec_remark_eng": "",
+    "spec_remark_chi": ""
+   },
+   {
+    "sec_routeno": "2",
+    "sec_dest": "尖沙咀碼頭",
+    "xchange": "尖沙咀轉車站 - 中間道 (YT562)",
+    "validity": "@",
+    "detail": "--",
+    "discount_max": "減 $4.2",
+    "success_cnt": "1",
+    "spec_remark_eng": "",
+    "spec_remark_chi": ""
+   },
+   {
+    "sec_routeno": "3X",
+    "sec_dest": "中港碼頭",
+    "xchange": "尖沙咀轉車站 - 中間道 (YT564)",
+    "validity": "@",
+    "detail": "--",
+    "discount_max": "減 $4.2",
+    "success_cnt": "1",
+    "spec_remark_eng": "",
+    "spec_remark_chi": ""
+   }
+  ]
+ },
+ "1A": {
+  "Result": "OK",
+  "Message": "",
+  "bus_arr": [
+   {
+    "dest": "尖沙咀碼頭"
+   }
+  ],
+  "Records": [
+   {
+    "sec_routeno": "1",
+    "sec_dest": "尖沙咀碼頭",
+    "xchange": "尖沙咀轉車站 - 中間道 (YT562)",
+    "validity": "@",
+    "detail": "--",
+    "discount_max": "減 $4.2",
+    "success_cnt": "1",
+    "spec_remark_eng": "",
+    "spec_remark_chi": ""
+   },
+   {
+    "sec_routeno": "2",
+    "sec_dest": "尖沙咀碼頭",
+    "xchange": "尖沙咀轉車站 - 中間道 (YT562)",
+    "validity": "@",
+    "detail": "--",
+    "discount_max": "減 $4.2",
+    "success_cnt": "1",
+    "spec_remark_eng": "",
+    "spec_remark_chi": ""
+   },
+   {
+    "sec_routeno": "2A",
+    "sec_dest": "美孚",
+    "xchange": "九龍城轉車站 (KC706)",
+    "validity": "",
+    "detail": "--",
+    "discount_max": "減 $4.2",
+    "success_cnt": "1",
+    "spec_remark_eng": "",
+    "spec_remark_chi": ""
+   }
+  ]
+ }
+}
